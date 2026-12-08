@@ -284,8 +284,8 @@ const itemOf=(kind,id)=>kind==='folder'?folderById(id):drive.flows.find(f=>f.id=
 function afterDriveChange(){if(!drive.flows.some(f=>f.id===flow.id)){flow=[...drive.flows].sort((a,b)=>b.updated-a.updated)[0]||makeFlow(null);drive.cur=flow.id}
   if(cwd&&!folderById(cwd))cwd=null;store.set('driveCwd',cwd);saveDrive();renderDocBar();if(curFTab==='files')renderDrive();if(curFTab==='flow')renderFlow()}
 async function renameItem(kind,id){const o=itemOf(kind,id);if(!o)return;const v=await askName(kind==='folder'?'Rename folder':'Rename flow',o.name,'Rename');if(v){o.name=v;afterDriveChange()}}
-function moveTo(kind,id,dest){const o=itemOf(kind,id);if(!o||(o.parent||null)===(dest||null))return;
-  if(kind==='folder'&&dest&&under(id).has(dest))return toast('A folder can\'t go inside itself.');o.parent=dest||null;afterDriveChange();toast('Moved to '+(dest?folderById(dest).name:'Files'))}
+function moveTo(kind,id,dest){const o=itemOf(kind,id);if(!o||(o.parent||null)===(dest||null))return false;
+  if(kind==='folder'&&dest&&under(id).has(dest)){toast('A folder can\'t go inside itself.');return false}o.parent=dest||null;afterDriveChange();toast('Moved to '+(dest?folderById(dest).name:'Files'));return true}
 async function moveItem(kind,id){const o=itemOf(kind,id);if(!o)return;const d=await askFolder('Move “'+o.name+'” to…',kind==='folder'?id:null,o.parent||null);if(d!==undefined)moveTo(kind,id,d)}
 async function deleteItem(kind,id){const o=itemOf(kind,id);if(!o)return;
   if(kind==='flow'){if(!await dialog('Delete “'+o.name+'”?','<p class="sub">The flow is deleted from this browser. This can\'t be undone.</p>','Delete',true))return;drive.flows=drive.flows.filter(f=>f.id!==id)}
@@ -332,7 +332,8 @@ const dropTarget=e=>{const t=e.target.closest('.dt.folder,#dPath a[data-go]');re
 
 /* the open flow: its folder path, name and actions */
 function renderDocBar(){$('#docPath').innerHTML=crumbs(flow.parent);$('#docName').textContent=flow.name}
-$('#docRename').onclick=()=>renameItem('flow',flow.id);$('#docMove').onclick=()=>moveItem('flow',flow.id);$('#docDel').onclick=()=>deleteItem('flow',flow.id);$('#docNew').onclick=()=>newFlow(flow.parent);
+$('#docRename').onclick=()=>renameItem('flow',flow.id);/* moving the open flow takes you out of the flow and into the folder it went to */
+$('#docMove').onclick=async()=>{const d=await askFolder('Move “'+flow.name+'” to…',null,flow.parent||null);if(d!==undefined&&moveTo('flow',flow.id,d))goFolder(d)};$('#docDel').onclick=()=>deleteItem('flow',flow.id);$('#docNew').onclick=()=>newFlow(flow.parent);
 
 /* ---------------- flow sheet ---------------- */
 const fg=$('#flowgrid');
