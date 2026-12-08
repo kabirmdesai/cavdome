@@ -78,9 +78,9 @@ body.has-pointer .cursor-glow{opacity:1}
 .lnav-item:hover,.lnav-item[aria-current="page"]{color:var(--ink)}
 .lnav-ico{display:inline-flex}
 .lnav-ico svg{width:18px;height:18px;transition:transform .45s var(--spring)}
-.lnav-item[aria-current="page"] .lnav-ico svg{transform:translateY(-1px) scale(1.1)}
+.lnav-item[aria-current="page"] .lnav-ico svg{transform:scale(1.08)}
 .lnav-ico.fx svg{animation:hop .8s var(--spring) both;transform-origin:50% 100%}
-@keyframes hop{30%{transform:translateY(-5px) scale(1.04,.96)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:translateY(-1px) scale(1.1)}}
+@keyframes hop{30%{transform:translateY(-5px) scale(1.04,.96)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:none}}
 @media (max-width:640px){
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .top .navhost{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;justify-content:center}

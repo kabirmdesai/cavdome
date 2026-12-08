@@ -63,7 +63,7 @@ class LiquidNav{
   }
   local(e){const r=this.nav.getBoundingClientRect();return{x:e.clientX-r.left+PAD,y:e.clientY-r.top+PAD}}
   ripple(x,y,a){if(REDUCE)return;this.s.rips.push({x,y,age:0,amp:a});this.loop()}
-  select(i){const ic=this.btns[i].querySelector('.lnav-ico');ic.classList.remove('fx');void ic.offsetWidth;ic.classList.add('fx');if(i!==this.cur){this.setActive(i);this.onChange(i,this.items[i])}}
+  select(i){const ic=this.btns[i].querySelector('.lnav-ico');ic.classList.remove('fx');void ic.offsetWidth;ic.classList.add('fx');ic.addEventListener('animationend',()=>ic.classList.remove('fx'),{once:true});if(i!==this.cur){this.setActive(i);this.onChange(i,this.items[i])}}
   setActive(i){this.cur=i;this.btns.forEach((b,k)=>k===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));this.measure()}
   measure(){const s=this.s,el=this.btns[this.cur],nav=this.nav;if(!el||!nav.offsetWidth)return;s.w=nav.offsetWidth;s.h=nav.offsetHeight;const T=s.t;
     T.r=el.offsetHeight/2;T.q=Math.max(0,el.offsetWidth/2-T.r);T.cy=PAD+el.offsetTop+el.offsetHeight/2;const nx=PAD+el.offsetLeft+el.offsetWidth/2;
