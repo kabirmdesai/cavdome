@@ -33,7 +33,7 @@
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <span class="pill glass"><span class="dot"></span>Policy · LD · PF</span>
+        <span class="pill glass"><span class="dot"></span>LD · PF</span>
         <h1 class="display" style="margin-top:22px"><span class="ln"><span>Evidence</span></span><span class="ln"><span>for every</span></span><span class="ln"><span><em>round</em></span></span></h1>
         <p class="lead">Paste an article and get a card with the tag, cite and highlighting done. Drop in a carded case and get back only what gets read. Then flow the round and run the clock from the same tab.</p>
         <form class="hsearch glass thick" id="heroForm">
@@ -58,7 +58,7 @@
           <div class="c"><b>Douglass, 1857</b> [Frederick Douglass, abolitionist and orator; "West India Emancipation," speech at Canandaigua, New York, August 3, 1857]</div>
           <p><span class="u h">If there is no struggle there is no progress.</span> <span class="s">Those who profess to favor freedom and yet</span> <span class="u">deprecate agitation are men who want crops without plowing up the ground</span><span class="s">; they want rain without thunder and lightning.</span> <span class="u h">Power concedes nothing without a demand.</span> <span class="u">It never did and it never will.</span></p>
         </div>
-        <div class="layer s-note" data-depth="44"><b>2NR</b><span>extend Douglass, they never answered the warrant</span></div>
+        <div class="layer s-note" data-depth="44"><b>Summary</b><span>extend Douglass, they never answered the warrant</span></div>
       </div>
     </div>
   </div>
@@ -87,7 +87,7 @@
       <a class="tool glass tilt wide reveal d1" href="#read"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4"/></svg></span><span class="k">Card lab</span><h3>Highlights Only</h3><p>Drop in a carded case PDF and keep only the tags, the evidence names and the highlighted words.</p><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="tool glass tilt reveal" href="#flow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></span><span class="k">In round</span><h3>Flow</h3><p>Flow every speech in columns built for your event. Saves as you type.</p><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="tool glass tilt reveal d1" href="#library"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16 6l3.5-1 3 14-3.5 1z"/></svg></span><span class="k">Prep</span><h3>Card Library</h3><p>Every card you save, searchable, with a one-click speech doc for Word.</p><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="tool glass tilt reveal d2" href="#tools"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="k">Tournament</span><h3>Round Tools</h3><p>Speech and prep timers for Policy, LD and PF, plus a break calculator.</p><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tool glass tilt reveal d2" href="#tools"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="k">Tournament</span><h3>Round Tools</h3><p>Speech and prep timers for LD and PF, plus a break calculator.</p><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 
@@ -224,22 +224,54 @@
 <!-- ================= FLOW ================= -->
 <section class="view" data-view="flow" hidden>
   <div class="wrap">
-    <div class="page-head"><div><h1>Flow <em>sheet</em></h1><p>Every line is a bullet: press Enter for the next one. To answer something, highlight it (or drag across the bullets) and press Tab or Respond. The answer goes in the next column, linked to what it answers.</p></div></div>
-    <div class="flowbar glass">
-      <select class="tbsel" id="flowFmt" aria-label="Event"><option value="policy">Policy</option><option value="ld">Lincoln-Douglas</option><option value="pf">Public Forum</option></select>
-      <div class="sheets" id="sheets" role="tablist"></div>
-      <button class="btn xs ghost" id="addSheet" type="button">Add sheet</button>
-      <button class="btn xs ghost" id="addSec" type="button">Add contention</button>
-      <button class="btn xs ghost" id="flowTimer" type="button" aria-pressed="false">Timer</button>
-      <button class="btn xs ghost" id="copyFlow" type="button">Copy as text</button>
-      <button class="btn xs ghost" id="clearFlow" type="button">Clear sheet</button>
+    <div class="page-head"><div><h1>Flow <em id="flowEm">sheet</em></h1><p>Flow rounds, keep every flow in folders, and set up your own shortcuts. Everything saves in this browser.</p></div></div>
+    <div class="tabhost" id="flowTabs"></div>
+
+    <!-- the open flow -->
+    <div class="fpanel" data-ftab="flow">
+      <div class="fdoc glass">
+        <div class="fdoc-main"><nav class="crumbs sm" id="docPath" aria-label="Folder"></nav><b class="fdoc-name" id="docName"></b></div>
+        <div class="row"><button class="btn xs ghost" id="docRename" type="button">Rename</button><button class="btn xs ghost" id="docMove" type="button">Move</button><button class="btn xs ghost" id="docDel" type="button">Delete</button><button class="btn xs" id="docNew" type="button">New flow</button></div>
+      </div>
+      <div class="flowbar glass">
+        <select class="tbsel" id="flowFmt" aria-label="Event"><option value="pf">Public Forum</option><option value="ld">Lincoln-Douglas</option></select>
+        <div class="sheets" id="sheets" role="tablist"></div>
+        <button class="btn xs ghost" id="addSheet" type="button">Add sheet</button>
+        <button class="btn xs ghost" id="flowTimer" type="button" aria-pressed="false">Timer</button>
+        <button class="btn xs ghost" id="copyFlow" type="button">Copy as text</button>
+        <button class="btn xs ghost" id="clearFlow" type="button">Clear sheet</button>
+      </div>
+      <p class="sub fhelp">Enter starts a new bullet. <b>+ Contention</b> at the bottom of a column splits just that column. To answer something, highlight it or drag down the bullets, then press <kbd>Tab</kbd> or Respond.</p>
+      <div class="flowgrid" id="flowgrid"></div>
     </div>
-    <div class="flowgrid" id="flowgrid"></div>
-    <div class="pane glass fsc">
-      <h2>Shortcuts</h2>
-      <p class="sub">Type the left side while flowing and it turns into the right side. Symbols switch as soon as you type them. Words switch when you type a space after them.</p>
-      <div id="scList"></div>
-      <div class="actions"><button class="btn sm" id="scAdd" type="button">Add shortcut</button><button class="btn sm ghost" id="scReset" type="button">Restore defaults</button></div>
+
+    <!-- files: folders and flows -->
+    <div class="fpanel" data-ftab="files" hidden>
+      <div class="dbar glass">
+        <nav class="crumbs" id="dPath" aria-label="Folder"></nav>
+        <input class="in dq" id="dq" type="search" placeholder="Search all flows and folders" aria-label="Search flows and folders">
+        <button class="btn sm ghost" id="dNewFolder" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg>New folder</button>
+        <button class="btn sm" id="dNewFlow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New flow</button>
+      </div>
+      <div id="dGrid"></div>
+      <p class="sub" style="margin-top:18px">Click a folder to open it. Use ⋯ or right-click to rename, move or delete. Drag a flow or folder onto another folder, or onto a name in the path above, to move it.</p>
+    </div>
+
+    <!-- shortcuts -->
+    <div class="fpanel" data-ftab="shortcuts" hidden>
+      <div class="cols even">
+        <div class="pane glass">
+          <h2>Your shortcuts</h2>
+          <p class="sub">Type the left side while flowing and it turns into the right side. Symbols switch as soon as you type them. Words switch when you type a space after them.</p>
+          <div id="scList"></div>
+          <div class="actions"><button class="btn sm" id="scAdd" type="button">Add shortcut</button><button class="btn sm ghost" id="scReset" type="button">Restore defaults</button></div>
+        </div>
+        <div class="pane glass">
+          <h2>Try them here</h2>
+          <p class="sub">This box works like a line on your flow.</p>
+          <div class="sctry" id="scTry"><div class="fx" contenteditable="true" spellcheck="false" data-ph="Type here, for example: rates | then * key"></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -260,18 +292,18 @@
     <div class="timer">
       <div class="pane glass">
         <div class="row" style="justify-content:space-between;align-items:center"><h2>Speech timer</h2><button class="btn xs ghost" id="popTimer" type="button">Pop out timer</button></div><p class="sub" style="margin:4px 0 0">Drag the dial to pull the timer out and drop it over your flow.</p>
-        <div class="row" style="margin-top:8px"><select class="tbsel" id="tFmt"><option value="policy">Policy</option><option value="ld">Lincoln-Douglas</option><option value="pf">Public Forum</option></select></div>
+        <div class="row" style="margin-top:8px"><select class="tbsel" id="tFmt"><option value="pf" selected>Public Forum</option><option value="ld">Lincoln-Douglas</option></select></div>
         <div class="speeches" id="speeches"></div>
         <div class="dial" id="dial">
           <svg viewBox="0 0 200 200"><defs><linearGradient id="gradT" x1="0" x2="1"><stop offset="0" stop-color="#7FA36B"/><stop offset="1" stop-color="#256644"/></linearGradient></defs><circle class="trk" cx="100" cy="100" r="84"/><circle class="bar" id="dialBar" cx="100" cy="100" r="84" stroke-dasharray="527.8" stroke-dashoffset="0"/></svg>
-          <div class="read"><div><b id="tRead">8:00</b><span id="tName">1AC</span></div></div>
+          <div class="read"><div><b id="tRead">4:00</b><span id="tName">Constructive A</span></div></div>
         </div>
         <div class="actions" style="justify-content:center"><button class="btn" id="tGo" type="button">Start</button><button class="btn ghost" id="tReset" type="button">Reset</button><button class="btn ghost xs" id="tMinus" type="button">−10s</button><button class="btn ghost xs" id="tPlus" type="button">+10s</button></div>
       </div>
       <div class="pane glass">
         <h2>Prep time</h2>
         <p class="sub">Tap a side to run its prep. Tap again to stop.</p>
-        <div class="prep"><button class="prepbox" id="prepA" type="button"><span>Aff prep</span><b>8:00</b></button><button class="prepbox" id="prepN" type="button"><span>Neg prep</span><b>8:00</b></button></div>
+        <div class="prep"><button class="prepbox" id="prepA" type="button"><span>Aff prep</span><b>3:00</b></button><button class="prepbox" id="prepN" type="button"><span>Neg prep</span><b>3:00</b></button></div>
         <h2 style="margin-top:30px">Break calculator</h2>
         <p class="sub">Estimates how many entries finish at each record, assuming even matchups in power-matched rounds.</p>
         <div class="fields">
@@ -289,9 +321,11 @@
 
 <footer><div class="wrap"><b>CAVDOME</b><span>Always check a card against its source before you read it.</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
+<div class="dmenu glass thick" id="dMenu" hidden role="menu"><button type="button" role="menuitem" data-a="open">Open</button><button type="button" role="menuitem" data-a="rename">Rename</button><button type="button" role="menuitem" data-a="move">Move to…</button><button type="button" role="menuitem" data-a="del" class="danger">Delete</button></div>
+<dialog class="dlg glass thick" id="dlg"><form method="dialog"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="actions"><button class="btn sm ghost" value="cancel" type="submit">Cancel</button><button class="btn sm" id="dlgOk" value="ok" type="submit">OK</button></div></form></dialog>
 <button class="btn xs frespond" id="fResp" type="button" hidden>Respond <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="mtimer glass thick" id="mTimer" hidden role="region" aria-label="Timer">
-  <div class="mt-head" id="mtGrip"><span class="mt-grip" aria-hidden="true">⠿</span><span id="mtName">1AC</span><button class="mt-x" id="mtClose" type="button" aria-label="Close timer">×</button></div>
+  <div class="mt-head" id="mtGrip"><span class="mt-grip" aria-hidden="true">⠿</span><span id="mtName">Constructive A</span><button class="mt-x" id="mtClose" type="button" aria-label="Close timer">×</button></div>
   <div class="mt-time"><button class="mt-arr" id="mtPrev" type="button" aria-label="Previous speech">‹</button><b id="mtRead">8:00</b><button class="mt-arr" id="mtNext" type="button" aria-label="Next speech">›</button></div>
   <div class="mt-trk"><i id="mtBar"></i></div>
   <div class="mt-btns"><button class="btn xs" id="mtGo" type="button">Start</button><button class="btn xs ghost" id="mtReset" type="button">Reset</button></div>

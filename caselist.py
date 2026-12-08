@@ -80,7 +80,7 @@ def _pick(d, *keys):
     return ""
 
 
-def lookup(team, event="hspolicy"):
+def lookup(team, event="hspf"):
     lists = _get("/caselists")
     if not isinstance(lists, list):
         raise CaselistError("unexpected reply from openCaselist")
